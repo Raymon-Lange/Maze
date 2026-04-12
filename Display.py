@@ -185,7 +185,6 @@ class MazeSolver:
             self.drawMaze()
 
             if self.currentState == self.END:
-                pass
                 self.drawMenu()
 
             # Update the display
