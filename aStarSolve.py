@@ -17,6 +17,8 @@ class AstarSolve:
         return abs(point[0] - goal[0]) + abs(point[1] - goal[1])
     
     def solve(self, start ,end):
+            self.wasHere = []
+            self.path = []
             openSet = []
 
             # STEP Priority queue with (F-score, node)
@@ -28,11 +30,12 @@ class AstarSolve:
             while openSet:
                  #STEP get the current location
                 _, current = heapq.heappop(openSet)
+                if current not in self.wasHere:
+                    self.wasHere.append(current)
 
                  #STEP: Check if we are at the goal
                 if current == end:
                     while current in cameFrom:
-                        print(current)
                         self.path.append(current)
                         current = cameFrom[current]
                     

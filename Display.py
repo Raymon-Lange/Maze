@@ -141,7 +141,7 @@ class MazeSolver:
         self.explored =  len(wasHere)
         self.shortestPath = len(path)
 
-        count = 100
+        count = 600
 
         running = True
         while running:
@@ -179,7 +179,7 @@ class MazeSolver:
                 self.shortestPath = len(path)
 
                 self.currentState = self.BUILD
-                count = 100
+                count = 600
     
             # Draw the maze
             self.drawMaze()
